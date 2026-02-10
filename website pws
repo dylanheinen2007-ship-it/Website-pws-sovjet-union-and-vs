@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posterpropaganda VS & SU (1917–1991)</title>
+  <style>
+    :root{
+      --blue:#2e86de; --red:#c0392b;
+      --bg:#f5f5f5; --card:#ffffff; --text:#222; --muted:#666; --line:#e6e6e6;
+    }
+    body.dark{ --bg:#1e1e1e; --card:#2a2a2a; --text:#eee; --muted:#bbb; --line:#3a3a3a; }
+    *{ box-sizing:border-box; }
+    body{ margin:0; font-family:system-ui,Segoe UI,Roboto,Arial; background:var(--bg); color:var(--text); line-height:1.6; }
+    header{ padding:48px 16px; background:linear-gradient(135deg, rgba(192,57,43,.9), rgba(46,134,222,.9)); color:white; }
+    header .wrap{ max-width:1050px; margin:0 auto; }
+    nav{ position:sticky; top:0; z-index:10; background:var(--card); border-bottom:1px solid var(--line); }
+    nav .wrap{ max-width:1050px; margin:0 auto; padding:10px 16px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    nav a{ text-decoration:none; color:var(--text); font-weight:600; }
+    nav a:hover{ color:var(--blue); }
+    .spacer{ flex:1; }
+    .btn{ border:0; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+    .btn.blue{ background:var(--blue); color:white; }
+    .btn.red{ background:var(--red); color:white; }
+    main{ max-width:1050px; margin:0 auto; padding:22px 16px 60px; }
+    section{ padding:26px 0; border-bottom:1px solid var(--line); }
+    h2{ margin:0 0 10px; }
+    .grid{ display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+    .card{ background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; }
+    .tag{ display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px; background:rgba(46,134,222,.12); color:var(--blue); font-weight:700; }
+    .tag.red{ background:rgba(192,57,43,.12); color:var(--red); }
+    img.poster{ width:100%; max-height:220px; object-fit:contain; border-radius:12px; border:1px solid var(--line); background:rgba(0,0,0,.02); }
+    .muted{ color:var(--muted); }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input, select, textarea{ width:100%; padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); }
+    .timeline .event{ display:grid; grid-template-columns:110px 1fr; gap:12px; margin:14px 0; }
+    .date{ font-weight:900; color:var(--red); }
+    .hide{ display:none !important; }
+
+    /* Flip cards */
+    .flip{ perspective:1000px; cursor:pointer; }
+    .flipInner{ position:relative; transition:transform .6s; transform-style:preserve-3d; }
+    .flip.isFlipped .flipInner{ transform:rotateY(180deg); }
+    .face{ backface-visibility:hidden; border-radius:16px; border:1px solid var(--line); padding:14px; background:var(--card); min-height:170px; }
+    .back{ transform:rotateY(180deg); position:absolute; inset:0; }
+    .face h3{ margin:0 0 8px; }
+
+    /* Quiz buttons */
+    .opt{ width:100%; text-align:left; padding:10px; border-radius:12px; border:1px solid var(--line); background:var(--card); cursor:pointer; font-weight:700; }
+    .opt:hover{ border-color:var(--blue); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Posterpropaganda VS & Sovjet-Unie (1917–1991)</h1>
+      <p class="muted" style="color:rgba(255,255,255,.9)">
+        Interactieve website bij het profielwerkstuk: tijdlijn, posters, analyse en quizzen.
+      </p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#inleiding">Inleiding</a>
+      <a href="#tijdlijn">Tijdlijn</a>
+      <a href="#ideologie">Ideologieën</a>
+      <a href="#posters">Posters</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#posterquiz">Poster-quiz</a>
+      <a href="#reflectie">Reflectie</a>
+      <a href="#bronnen">Bronnen</a>
+      <span class="spacer"></span>
+      <button class="btn red" id="themeBtn">Dark/Light</button>
+    </div>
+  </nav>
+
+  <main>
+    <section id="inleiding">
+      <h2>Inleiding</h2>
+      <div class="card">
+        <p>
+          Deze website presenteert de kern van het profielwerkstuk over posterpropaganda in de Koude Oorlog.
+          Posters zijn geanalyseerd op context, beeldtaal, doelgroep en propagandatechnieken.
+        </p>
+        <p class="muted">Tip: gebruik de tijdlijn + zoekfunctie om snel een periode of onderwerp te vinden.</p>
+      </div>
+    </section>
+
+    <section id="tijdlijn">
+      <h2>Tijdlijn</h2>
+      <div class="row">
+        <input id="timelineSearch" placeholder="Zoek in tijdlijn (bijv. Vietnam, space, depressie)..." />
+        <select id="perspective">
+          <option value="neutral">Neutraal</option>
+          <option value="su">Sovjet-perspectief</option>
+          <option value="us">Amerikaans-perspectief</option>
+        </select>
+      </div>
+
+      <div class="timeline" id="timelineList">
+        <!-- Voorbeelden: pas teksten/posters aan op jouw PWS -->
+        <div class="event card" data-text="russische revolutie rode wig 1917">
+          <div class="date">1917</div>
+          <div>
+            <div class="row" style="justify-content:space-between">
+              <strong>Russische Revolutie</strong>
+              <span class="tag red">SU</span>
+            </div>
+            <img class="poster" src="posters/red_wedge.jpg" alt="Rode Wig poster" />
+            <p class="t" data-neutral="Bolsjewieken grijpen de macht; propaganda legitimeert de nieuwe orde."
+               data-su="Revolutie als bevrijding van uitbuiting; ‘rode’ overwinning op de ‘witten’."
+               data-us="Begin van het communistische blok; later gezien als bedreiging voor vrijheid/markt.">
+              Bolsjewieken grijpen de macht; propaganda legitimeert de nieuwe orde.
+            </p>
+          </div>
+        </div>
+
+        <div class="event card" data-text="grote depressie 1929 kapitalisme communisme">
+          <div class="date">1929–1933</div>
+          <div>
+            <div class="row" style="justify-content:space-between">
+              <strong>Grote Depressie</strong>
+              <span class="tag red">SU</span>
+            </div>
+            <img class="poster" src="posters/depression.jpg" alt="Depressie poster" />
+            <p class="t" data-neutral="Crisis wordt propagandistisch gebruikt om systemen te contrasteren."
+               data-su="Kapitalisme = armoede; communisme = werk en zekerheid."
+               data-us="Crisis → hervormingen; propaganda benadrukt herstel, productie en vertrouwen.">
+              Crisis wordt propagandistisch gebruikt om systemen te contrasteren.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ideologie">
+      <h2>Communisme en Kapitalisme (met effecten)</h2>
+      <p class="muted">Klik op een kaart om te flippen.</p>
+      <div class="grid">
+        <div class="flip" id="flipCom">
+          <div class="flipInner">
+            <div class="face">
+              <span class="tag red">Communisme</span>
+              <h3>Wat is het?</h3>
+              <p>Klik om kernpunten + ‘effecten in de samenleving’ te zien.</p>
+            </div>
+            <div class="face back">
+              <h3>Communisme – kern & effecten</h3>
+              <ul>
+                <li>Collectief eigendom / staatsplanning</li>
+                <li>Streven naar gelijkheid, klasseloze samenleving (ideaal)</li>
+                <li>In praktijk vaak sterk centraal bestuur (partij)</li>
+                <li><strong>Effecten (propaganda):</strong> benadrukt solidariteit, arbeid, vijandbeeld van kapitalisme</li>
+              </ul>
+              <p class="muted" style="margin:0">Bron: algemene definitie/kenmerken (bijv. encyclopedie/lesstof).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip" id="flipKap">
+          <div class="flipInner">
+            <div class="face">
+              <span class="tag">Kapitalisme</span>
+              <h3>Wat is het?</h3>
+              <p>Klik om kernpunten + ‘effecten in de samenleving’ te zien.</p>
+            </div>
+            <div class="face back">
+              <h3>Kapitalisme – kern & effecten</h3>
+              <ul>
+                <li>Privé-eigendom, ondernemerschap</li>
+                <li>Marktwerking: vraag/aanbod, concurrentie</li>
+                <li>Winstmotief stimuleert efficiëntie en innovatie</li>
+                <li><strong>Effecten (propaganda):</strong> benadrukt vrijheid, keuze, welvaart; zet communisme neer als onvrij</li>
+              </ul>
+              <p class="muted" style="margin:0">Bron: algemene definitie/kenmerken (bijv. encyclopedie/lesstof).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="posters">
+      <h2>Posters (los behandeld)</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="row" style="justify-content:space-between">
+            <strong>Rode Wig</strong><span class="tag red">1919 / SU</span>
+          </div>
+          <img class="poster" src="posters/red_wedge.jpg" alt="Rode Wig poster" />
+          <p><strong>Techniek:</strong> symboliek, wij-zij.</p>
+          <p><strong>Doel:</strong> legitimatie revolutie; mobiliseren steun.</p>
+          <p class="muted"><strong>Beeldtaal:</strong> rood splijt wit → overwinning/doorbraak.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <h2>Quiz (kennis)</h2>
+      <div class="card">
+        <div id="qText" style="font-weight:900; margin-bottom:10px;"></div>
+        <div id="qOpts"></div>
+        <div id="qFb" class="muted" style="margin-top:10px;"></div>
+        <button class="btn blue" id="qNext" style="display:none;">Volgende</button>
+      </div>
+    </section>
+
+    <section id="posterquiz">
+      <h2>Poster-quiz (herkennen)</h2>
+      <div class="card">
+        <img class="poster" id="pqImg" src="posters/red_wedge.jpg" alt="Poster quiz" />
+        <p id="pqText" style="font-weight:900;">Welke boodschap past het best?</p>
+        <div id="pqOpts"></div>
+        <p id="pqFb" class="muted"></p>
+      </div>
+    </section>
+
+    <section id="reflectie">
+      <h2>Reflectie</h2>
+      <div class="card">
+        <p><strong>Vraag:</strong> Zou deze poster vandaag nog werken? Waarom wel/niet?</p>
+        <p class="muted">Koppel aan moderne propaganda: framing, memes, social media targeting.</p>
+      </div>
+    </section>
+
+    <section id="bronnen">
+      <h2>Bronnen</h2>
+      <div class="card">
+        <ul>
+          <li>Posters: uit eigen PWS (lokaal opgeslagen in /posters)</li>
+          <li>Begrippen: algemene definities uit encyclopedie/lesstof (noem exact in jouw eindversie)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Dark/Light
+    document.getElementById("themeBtn").addEventListener("click", ()=>document.body.classList.toggle("dark"));
+
+    // Timeline search + perspective
+    const search = document.getElementById("timelineSearch");
+    const select = document.getElementById("perspective");
+    const applyPerspective = () => {
+      document.querySelectorAll(".t").forEach(p=>{
+        const mode = select.value;
+        const txt = p.dataset[mode] || p.dataset.neutral || p.textContent;
+        p.textContent = txt;
+      });
+    };
+    select.addEventListener("change", applyPerspective);
+    applyPerspective();
+
+    search.addEventListener("input", ()=>{
+      const q = search.value.toLowerCase().trim();
+      document.querySelectorAll("#timelineList .event").forEach(ev=>{
+        const t = ev.dataset.text || ev.textContent.toLowerCase();
+        ev.classList.toggle("hide", q && !t.includes(q));
+      });
+    });
+
+    // Flip cards
+    document.getElementById("flipCom").addEventListener("click", e=>e.currentTarget.classList.toggle("isFlipped"));
+    document.getElementById("flipKap").addEventListener("click", e=>e.currentTarget.classList.toggle("isFlipped"));
+
+    // Quiz
+    const quiz = [
+      {q:"Wat is een kernfunctie van propaganda?", a:1, opts:["Alleen informeren","Overtuigen en sturen van beeldvorming","Alleen kunst"]},
+      {q:"Welke kleur komt vaak terug in Sovjet-propaganda?", a:0, opts:["Rood","Paars","Groen"]},
+    ];
+    let qi=0;
+    const qText=document.getElementById("qText"), qOpts=document.getElementById("qOpts"), qFb=document.getElementById("qFb"), qNext=document.getElementById("qNext");
+    function renderQ(){
+      qNext.style.display="none"; qFb.textContent="";
+      qText.textContent=quiz[qi].q;
+      qOpts.innerHTML="";
+      quiz[qi].opts.forEach((txt,i)=>{
+        const b=document.createElement("button");
+        b.className="opt";
+        b.textContent=txt;
+        b.onclick=()=>{
+          qFb.textContent = (i===quiz[qi].a) ? "Goed!" : "Niet helemaal.";
+          qNext.style.display="inline-block";
+        };
+        qOpts.appendChild(b);
+      });
+    }
+    qNext.onclick=()=>{ qi=(qi+1)%quiz.length; renderQ(); };
+    renderQ();
+
+    // Poster quiz (simpel)
+    const pq = {
+      img:"posters/red_wedge.jpg",
+      opts:["Oproep tot revolutie/overwinning op de ‘witten’","Reclame voor een product","Toerisme-poster"],
+      a:0
+    };
+    const pqImg=document.getElementById("pqImg"), pqOpts=document.getElementById("pqOpts"), pqFb=document.getElementById("pqFb");
+    pqImg.src=pq.img;
+    pqOpts.innerHTML="";
+    pq.opts.forEach((t,i)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=t;
+      b.onclick=()=> pqFb.textContent = (i===pq.a) ? "Correct: symboliek + wij/zij." : "Onjuist, kijk naar de context en symbolen.";
+      pqOpts.appendChild(b);
+    });
+  </script>
+</body>
+</html>
